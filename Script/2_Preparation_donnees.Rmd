@@ -52,16 +52,10 @@ library(here)
 library(data.table)
 library(readxl)
 library(sf)
+library(carhyceCQFD)
 ```
 
-## B. Chargement des fonctions
-
-```{r chargement_fonctions, message=FALSE}
-source(here("R","fun_nettoyer_tables.R"))
-source(here("R","fun_import_bassin.R"))
-```
-
-## C. Chargement des données CARHYCE
+## B. Chargement des données CARHYCE
 
 Pour chaque bassin, les données sont rangées en 30 tables différentes.<br>
 Nous allons importer les données en 3 temps.<br>
@@ -111,8 +105,8 @@ referentiel_stations <- read_excel("R:/Public/04_SRC/CARHYCE/000_Référentiel_C
                                     skip = 1 #on évite la première ligne car dans notre fichier il s'agit d'un titre
                                   ) %>% 
   #sélectionner les variables qui nous intéressent en les renommant
-  select(code_sandre=`Code Sandre`, #nouveau_nom= ancien_nom
-         reseau= `Réseaux`) %>% 
+  select(code_sandre=`Code Sandre`) %>% 
+  mutate(code_sandre= as.character(code_sandre)) %>% 
   #garder seulement les cellules contenant des codes 
   #(nous avons constaté la présence de texte dans certaines cellules)
   filter(str_detect(code_sandre, "\\d"))%>% 
@@ -125,19 +119,6 @@ saveRDS(mes_codes_stations,
         here("Data/clean_data", "codes_stations_suivies.rds"))
 ```
   
-  
-**Aperçu de la table referentiel_stations**
-```{r apercu_table_referentiel, message=FALSE, warning=FALSE, echo=FALSE}
-DT::datatable(
-  head(referentiel_stations, 10),
-  options = list(
-    scrollX = TRUE,
-    pageLength = 5
-  ),
-  rownames = FALSE,
-  class = "display compact"
-)
-```
 
 ## E. Création de la table commune
 Afin de vérifier que l'import à fonctionné, on va d'abord créer une table contenant les informations des stations retenues. Cela permet de vérifier que les doublons ont bien été retirés. 
@@ -145,10 +126,11 @@ Afin de vérifier que l'import à fonctionné, on va d'abord créer une table co
 Table_stations_etude <- STATION_MESURE %>% 
   rename(Code_station_SANDRE = SME_CD_STATION_MESURE_EAUX_SURFACE) %>% 
   mutate( 
+    
     #créer la variable "libelle_bassin"
     # à adapter selon la région
     Libelle_bassin = recode(
-      substr(Code_station_SANDRE, 1, 2),
+      substr(Code_station_SANDRE, 1, 2), # on s'intéresse aux 2 premiers chiffres du code station
       #si les deux premiers chiffres du code station sont "03" alors on attribue
       #le bassin "Seine-Normandie"
       "03" = "Seine-Normandie",
@@ -160,6 +142,7 @@ Table_stations_etude <- STATION_MESURE %>%
     #créer une variable contenant le nom des départements
     Libelle_departement = recode(
       SME_CD_DEPARTEMENT,
+      #lorsque le code département est "14" on associe Cavados, etc...
       "14" = "Calvados",
       "27" = "Eure",
       "28" = "Eure-et-Loir",
@@ -169,26 +152,7 @@ Table_stations_etude <- STATION_MESURE %>%
       .default = NA_character_),
     Region= "Normandie")%>% 
   filter(Code_station_SANDRE %in% mes_codes_stations) %>% 
-  distinct() %>% 
-  left_join(referentiel_stations,
-            by=c("Code_station_SANDRE"="code_sandre"))
-```
-
-```{r}
-#Enregistrer les coordonnées de nos stations sous forme de Geopackage
-# ce fichier sera utilisé lors de la valorisation des données
-# il n'est pas nécessaire pour générer les fiches de mise en qualité
-stations_CARHYCE_sf <- st_as_sf(
-  Table_stations_etude,
-  coords = c("SME_COORD_X_STATION_MESURE_EAUX_SURFACE", "SME_COORD_Y_STATION_MESURE_EAUX_SURFACE"),
-  crs = 2154
-)
-
-st_write(
-  stations_CARHYCE_sf,
-  "../Data/clean_data/stations_CARHYCE.gpkg",
-  delete_dsn = TRUE
-)
+  distinct()
 ```
 
 ```{r apercu_table_stations, message=FALSE, warning=FALSE, echo=FALSE}
@@ -204,7 +168,6 @@ DT::datatable(
 ```
 
 A présent nous pouvons mettre en forme nos données en effectuant les différentes jointures entre les tables qui nous intéressent. 
-
 
 
 ```{r warning=FALSE}
@@ -478,45 +441,4 @@ save(
      Table_transect_facies_berge,
      Table_granulo,
      file = "../Data/clean_data/CARHYCE_data.rda")
-```
-
-### 4) Aperçu des tables créées
-
-**Table_ope_transect_point:**
-```{r apercu_Table_ope_transect_point, message=FALSE, warning=FALSE, echo=FALSE}
-DT::datatable(
-    head(Table_ope_transect_point, 5),
-  options = list(
-    scrollX = TRUE,
-    pageLength = 2
-  ),
-  rownames = FALSE,
-  class = "display compact"
-)
-```
-
-**Table_transect_facies_berge:**
-```{r apercu_Table_transect_facies_berge, message=FALSE, warning=FALSE, echo=FALSE}
-DT::datatable(
-    head(Table_transect_facies_berge, 5),
-  options = list(
-    scrollX = TRUE,
-    pageLength = 2
-  ),
-  rownames = FALSE,
-  class = "display compact"
-)
-```
-
-**Table_granulo:**
-```{r apercu_Table_granulo, message=FALSE, warning=FALSE, echo=FALSE}
-DT::datatable(
-    head(Table_granulo, 5),
-  options = list(
-    scrollX = TRUE,
-    pageLength = 2
-  ),
-  rownames = FALSE,
-  class = "display compact"
-)
 ```
