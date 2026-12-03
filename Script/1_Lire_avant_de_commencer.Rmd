@@ -49,6 +49,6 @@ Enfin, nous aurons besoin des données brutes CARHYCE téléchargées depuis le 
 
 
 > **IMPORTANT** <br>
-> Le script de traitement des données et le template des fiches station sont adaptés pour la région Normandie. <br>
-> Prenez le temps de parcourir les scripts 2_Preparation_donnees et script_generer_fiches.R pour tout adapter à votre région.
+> Le script de traitement des données et le script permettant de générer les fiches station sont adaptés pour la région Normandie. <br>
+> Prenez le temps de parcourir les scripts 2_Preparation_donnees et 3_Generer_les_fiches_stations.R.
 >
