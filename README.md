@@ -37,14 +37,13 @@ Une fois créées, ces tables sont enregistrées dans
 le dossier **Data/clean_data/** .
 
 ## 2. Générer les fiches de mise en qualité
-Pour générer les fiches de mise en qualité, il faut se rendre dans le dossier 
-**fiches_qualite_stations** et faire tourner le script **script_generer_fiches.R**.
 
-Ce script fonctionne à partir des tables créées dans la partie précédente.  
+Pour générer les fiches de mise en qualité, il faut installer le package {carhyceCQFD}
 
-⚠ Penser à modifier le début du script où sont définis les objets contenant la région, les auteurs et la structure. 
-
-⚠ Penser à adapter le chemin d'accès du dossier dans lequel seront générées les fiches.
+```r
+# install.packages("pak")
+pak::pak("julia-mourgues/carhyceCQFD")
+```
 
 Dans ces fiches, nous retrouvons un ensembles de cartes, tableaux et graphiques 
 interactifs qui permettent d'identifier les problèmes présents dans les données 
