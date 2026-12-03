@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+*.gpkg
+*.pdf
+*.jpg
+*.RData
+*.rda
+*.rds
+*.csv
+*.xlsx
