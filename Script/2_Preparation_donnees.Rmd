@@ -101,7 +101,7 @@ for(nom in names(SN)){
 ```{r warning=FALSE}
 #table contenant les stations suivies en Normandie
 # A adapter selon le chemin du fichier d'entrée et son format
-referentiel_stations <- read_excel("R:/Public/04_SRC/CARHYCE/000_Référentiel_CARHYCE/suiviCARHYCE_REFENTIEL.xlsx", 
+referentiel_stations <- read_excel("votre_chemin_d_acces/CARHYCE_REFENTIEL.xlsx", 
                                     skip = 1 #on évite la première ligne car dans notre fichier il s'agit d'un titre
                                   ) %>% 
   #sélectionner les variables qui nous intéressent en les renommant
