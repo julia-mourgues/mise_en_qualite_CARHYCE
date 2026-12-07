@@ -28,4 +28,4 @@ generer_toutes_fiches_stations(
   region_etude = "Normandie",
   structure_etude = "DR Normandie - Service Régional Connaissance",
   auteurs_etude = "Julia MOURGUES, Léa Bouchet, Benoit RICHARD",
-  dossier_sortie = "R:/Public/04_SRC/CARHYCE/CDD/Mise_en_qualite/Fiches_stations/Fiches_stations_2026")
+  dossier_sortie = "votre_chemin_d_acces/Fiches_stations_2026")
