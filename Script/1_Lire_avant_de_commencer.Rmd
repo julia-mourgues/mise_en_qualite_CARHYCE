@@ -16,22 +16,15 @@ L'ensemble du travail réalisé est fait sur Rstudio.
 Afin de faciliter l'organisation et retrouver facilement les données et fonctions utilisées, nous allons travailler dans un Projet R.
 
 Pour commencer, il faut cloner le dépot GitHub sur votre ordinateur et ouvrir le ficher .Rproj.
-Ensuite, il faut installer l'ensemble des packages utilisés pour le projet en utilisant la fonction suivante du package `renv`.
-
-```r
-# Pour restaurer l'installation des packages
-renv::restore()
-```
 
 # Organisation des dossiers
 
 Le projet est organisé de la manière suivante:
 
-4 sous-dossiers principaux:<br>
+2 sous-dossiers principaux:<br>
 - **Data** : contient les données utilisées;<br>
-- **R** : contient l'ensemble des fonctions;<br>
-- **Script** : contient les 2 scripts de préparation des données;<br> 
-- **fiches_qualite_stations** : contient le script permettant de générer les fiches ainsi que le template. <br>
+- **Script** : contient les 3 scripts de préparation des données;<br> 
+
 
 Le dossier **Data** contient 3 sous-dossiers:<br>
 - **export_03**: contient les données brutes du bassin Seine-Normandie;  <br>
@@ -51,4 +44,4 @@ Enfin, nous aurons besoin des données brutes CARHYCE téléchargées depuis le 
 > **IMPORTANT** <br>
 > Le script de traitement des données et le script permettant de générer les fiches station sont adaptés pour la région Normandie. <br>
 > Prenez le temps de parcourir les scripts 2_Preparation_donnees et 3_Generer_les_fiches_stations.R.
->
+> En cas d'erreur lors de la préparation des tables, vérifier que la structure des fichiers .CSV téléchargés depuis la base Web CARHYCE n'a pas changé. Les noms de variables doivent être en majuscule.
